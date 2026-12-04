@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今晚吃什么 · 南昌真实餐厅一键推荐</title>
+<meta name="description" content="一键推荐南昌真实餐厅，或直接随机一家。基于天气、时段、口味偏好动态排序。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130e0b'/%3E%3Cpath d='M32 12c7 9 13 14 13 23a13 13 0 0 1-26 0c0-9 6-14 13-23Z' fill='%23e2412b'/%3E%3Cpath d='M32 30c3 4 6 6 6 10a6 6 0 0 1-12 0c0-4 3-6 6-10Z' fill='%23ffc857'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="styles.css?v=20261204-10001b">
+</head>
+<body data-route="home">
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"></span>今晚吃什么</a>
+  <div class="nav-actions">
+    <span class="nav-tag">南昌 · <b id="navPeriod">晚餐</b></span>
+    <a class="nav-favorites" href="#favorites" aria-label="我的收藏">♥ 收藏</a>
+    <button class="nav-help" id="guideHelpBtn" type="button" aria-label="新手引导">怎么用</button>
+  </div>
+</nav>
+
+<!-- ======= 首页 ======= -->
+<main class="route" data-route-view="home">
+  <section class="home-hero">
+    <div class="home-hero-bg" aria-hidden="true">
+      <img src="assets/hotpot.jpg" alt="">
+    </div>
+    <div class="home-hero-inner">
+      <p class="eyebrow"><span></span><span id="heroShopCount">10001</span> 家真实门店 · 9 个片区 · 实时推荐</p>
+      <h1>今晚<span class="comma">，</span>吃<span class="accent">什么</span>？</h1>
+      <p class="lede">南昌 4 条地铁 113 站附近的真实餐厅，不用动脑，一键搞定。</p>
+      <div class="home-buttons">
+        <button class="btn btn-lg primary" id="quickBtn">
+          <span class="btn-icon">🍜</span>
+          <span>今天吃啥</span>
+          <span class="btn-sub">按天气·时段·口味推荐 6 家</span>
+        </button>
+        <button class="btn btn-lg ghost" id="randomBtn">
+          <span class="btn-icon">🎲</span>
+          <span>随机一家</span>
+          <span class="btn-sub">不看理由，直接安排</span>
+        </button>
+      </div>
+
+      <form class="search-bar" id="homeSearchForm" role="search">
+        <input id="homeSearchInput" type="search" placeholder="搜店名、菜系、商圈、地铁站或地址" autocomplete="off" aria-label="搜索门店">
+        <button class="btn primary" type="submit">搜索</button>
+        <a class="search-add-link" href="#add-shop">+ 补录门店</a>
+      </form>
+
+      <details class="plan-folding plan-folding-top" id="planFolding">
+        <summary><span>多人精准规划</span> <span class="plan-summary">填名单，算路线，看到齐时间</span></summary>
+        <div class="plan-entry-body">
+          <p class="plan-entry-desc">适合 2 人以上约饭：填每位朋友的出发站、最早时间和预算，算出每人的地铁路线和几点到齐。</p>
+          <a class="btn primary" href="#plan">去多人规划 →</a>
+        </div>
+      </details>
+
+      <details class="prefs-folding" id="prefsFolding">
+        <summary><span>更多选项</span> <span class="pref-summary" id="prefSummary">当前默认</span></summary>
+        <div class="prefs-body">
+          <div class="pref-row">
+            <span class="pref-label">口味</span>
+            <div class="pref-options" data-pref="taste">
+              <button type="button" class="opt" data-value="any">不限</button>
+              <button type="button" class="opt" data-value="mild">清淡</button>
+              <button type="button" class="opt" data-value="medium">微辣</button>
+              <button type="button" class="opt" data-value="spicy">重辣</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <span class="pref-label">想吃</span>
+            <div class="pref-options" data-pref="category">
+              <button type="button" class="opt" data-value="any">不限</button>
+              <button type="button" class="opt" data-value="noodle">拌粉汤</button>
+              <button type="button" class="opt" data-value="gancai">赣菜</button>
+              <button type="button" class="opt" data-value="shuizhu">水煮夜宵</button>
+              <button type="button" class="opt" data-value="hotpot">火锅烤肉</button>
+              <button type="button" class="opt" data-value="xiaoguan">家常小馆</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <span class="pref-label">人均预算</span>
+            <div class="pref-options" data-pref="budget">
+              <button type="button" class="opt" data-value="30">¥30 内</button>
+              <button type="button" class="opt" data-value="60">¥60 内</button>
+              <button type="button" class="opt" data-value="100">¥100 内</button>
+              <button type="button" class="opt" data-value="0">不限</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <span class="pref-label">步行距离</span>
+            <div class="pref-options" data-pref="maxWalk">
+              <button type="button" class="opt" data-value="5">5 分内</button>
+              <button type="button" class="opt" data-value="10">10 分内</button>
+              <button type="button" class="opt" data-value="15">15 分内</button>
+              <button type="button" class="opt" data-value="0">不限</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <span class="pref-label">其它</span>
+            <div class="pref-options inline">
+              <button type="button" class="opt" id="onlyFavOpt">只看收藏</button>
+              <button type="button" class="opt" id="indoorOpt">只要室内</button>
+            </div>
+          </div>
+          <p class="prefs-hint">设置后，「今天吃啥」和「随机一家」都会按新条件筛选。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="recent-section" id="recentSection" hidden aria-labelledby="recentTitle">
+    <div class="recent-head">
+      <div><p class="eyebrow">最近看过</p><h2 id="recentTitle">接着挑，不用重新找</h2></div>
+      <button class="btn ghost small" id="clearRecentBtn" type="button">清空记录</button>
+    </div>
+    <div class="recent-list" id="recentList"></div>
+  </section>
+
+  <div class="status-strip">
+    <span class="live-dot" aria-hidden="true"></span>
+    <button class="weather-pill" id="weatherRefresh" type="button" title="Open-Meteo / wttr.in · 点击刷新南昌天气" aria-label="刷新南昌天气">
+      <span class="weather-symbol" aria-hidden="true"></span>
+      <span id="homeWeather" aria-live="polite">南昌天气读取中…</span>
+      <span class="weather-refresh" aria-hidden="true">↻</span>
+    </button>
+    <span class="status-sep">·</span>
+    <span id="homePeriod">晚餐时段</span>
+    <span class="status-sep">·</span>
+    <span id="homeShopCount">10001 家门店</span>
+  </div>
+</main>
+
+<!-- ======= 候选列表 ======= -->
+<main class="route" data-route-view="picks" hidden>
+  <section class="section">
+    <div class="page-head">
+      <a class="back-link" href="#home">← 返回首页</a>
+      <h2 class="page-title">为你挑了 <b id="pickCount">6</b> 家</h2>
+      <p class="page-desc" id="pickReason"></p>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn ghost small" id="picksRefresh">换一批</button>
+      <button class="btn ghost small" id="prefsToggle">改偏好</button>
+      <button class="weather-pill compact" id="picksWeatherRefresh" type="button" title="Open-Meteo / wttr.in · 点击刷新南昌天气" aria-label="刷新南昌天气">
+        <span class="weather-symbol" aria-hidden="true"></span>
+        <span id="picksWeather" aria-live="polite">南昌天气读取中…</span>
+        <span class="weather-refresh" aria-hidden="true">↻</span>
+      </button>
+      <span class="picks-loc-chip" id="picksLocChip" hidden></span>
+    </div>
+
+    <div class="picks-grid" id="picksGrid"></div>
+  </section>
+</main>
+
+<!-- ======= 门店搜索 ======= -->
+<main class="route" data-route-view="search" hidden>
+  <section class="section wide-section">
+    <div class="page-head">
+      <a class="back-link" href="#home">← 返回首页</a>
+      <h2 class="page-title">🔎 搜门店 <span id="searchShopCount" class="title-count">10001 家</span></h2>
+      <p class="page-desc">留空关键词即可浏览全部；组合筛选后按综合、评分、距离或人均排序。</p>
+    </div>
+    <form class="search-bar search-page-bar" id="searchForm" role="search">
+      <input id="searchInput" type="search" placeholder="例如：拌粉、火锅、红谷滩、万寿宫；留空看全部" autocomplete="off" aria-label="搜索门店">
+      <button class="btn primary" type="submit">搜索</button>
+      <a class="search-add-link" href="#add-shop">+ 补录门店</a>
+    </form>
+    <form class="search-filters" id="searchFilters" aria-label="门店筛选">
+      <label>区县<select name="district" id="searchDistrict"><option value="">全部区县</option></select></label>
+      <label>菜系<select name="cuisine" id="searchCuisine"><option value="">全部菜系</option></select></label>
+      <label>地铁站<select name="station" id="searchStation"><option value="">全部站点</option></select></label>
+      <label>评分下限<select name="minRating"><option value="0">不限评分</option><option value="4">4.0 分以上</option><option value="4.5">4.5 分以上</option><option value="4.8">4.8 分以上</option></select></label>
+      <label>预算上限<select name="maxCost"><option value="0">不限人均</option><option value="30">¥30 内</option><option value="60">¥60 内</option><option value="100">¥100 内</option><option value="200">¥200 内</option></select></label>
+      <label>信息来源<select name="source" id="searchSource"><option value="">全部来源</option></select></label>
+      <label>排序<select name="sort" id="searchSort"><option value="score">综合推荐</option><option value="rating">评分最高</option><option value="distance">离我最近</option><option value="cost">人均最低</option></select></label>
+      <label class="filter-check"><input type="checkbox" name="excludeReview"> 排除位置待复核</label>
+      <button class="btn ghost small" id="searchReset" type="button">重置筛选</button>
+    </form>
+    <p class="search-count" id="searchCount" aria-live="polite"></p>
+    <div class="search-sort-bar" id="searchSortBar" hidden></div>
+    <div class="picks-grid search-results" id="searchGrid"></div>
+    <button class="btn ghost load-more" id="searchMore" type="button" hidden>再加载 40 家</button>
+  </section>
+</main>
+
+<!-- ======= 我的收藏 ======= -->
+<main class="route" data-route-view="favorites" hidden>
+  <section class="section wide-section">
+    <div class="page-head">
+      <a class="back-link" href="#home">← 返回首页</a>
+      <h2 class="page-title">♥ 我的收藏 <span id="favoriteCount" class="title-count">0 家</span></h2>
+      <p class="page-desc">收藏仅保存在当前浏览器。勾选最多 12 家，可带入多人规划一起投票。</p>
+    </div>
+    <div class="favorite-toolbar" id="favoriteToolbar" hidden>
+      <button class="btn primary small" id="favoriteToPlan" type="button">带入多人规划 <span id="favoriteSelectedCount">0</span>/12</button>
+      <button class="btn ghost small" id="shareFavorites" type="button">分享收藏清单</button>
+    </div>
+    <div class="picks-grid search-results" id="favoritesGrid"></div>
+  </section>
+</main>
+
+<!-- ======= 补录门店 ======= -->
+<main class="route" data-route-view="addShop" hidden>
+  <section class="section">
+    <div class="page-head">
+      <a class="back-link" href="#home">← 返回首页</a>
+      <h2 class="page-title">+ 补录一家店</h2>
+      <p class="page-desc">没搜到？把你知道的南昌门店补进来，保存在本机浏览器并立即参与推荐。</p>
+    </div>
+    <form class="add-shop-form" id="addShopForm" novalidate>
+      <div class="field-row">
+        <label>店名 *<input name="name" maxlength="40" placeholder="例如：老李拌粉" required></label>
+        <label>商圈 / 片区 *<input name="area" maxlength="20" placeholder="例如：万寿宫" required></label>
+      </div>
+      <label>详细地址 *<input name="address" maxlength="80" placeholder="例如：船山路 123 号" required></label>
+      <div class="field-row">
+        <label>最近地铁站 *
+          <input name="station" list="addShopStations" placeholder="输入或选择站名" autocomplete="off" required>
+        </label>
+        <label>步行到站（分钟）<input name="walk" type="number" min="1" max="60" value="5" inputmode="numeric"></label>
+      </div>
+      <div class="field-row">
+        <label>菜系<input name="cuisine" maxlength="20" placeholder="例如：赣菜 · 家常"></label>
+        <label>参考人均 ¥<input name="cost" type="number" min="1" max="9999" placeholder="例如：45" inputmode="numeric"></label>
+      </div>
+      <div class="field-row">
+        <label>营业时间<input name="hours" maxlength="30" value="10:30-21:30" placeholder="例如：10:30-21:30"></label>
+        <label>联系电话<input name="phone" maxlength="25" placeholder="例如：0791-12345678" inputmode="tel"></label>
+      </div>
+      <label>招牌菜<input name="signature" maxlength="40" placeholder="例如：南昌拌粉、瓦罐汤"></label>
+      <label>备注<textarea name="note" maxlength="120" rows="3" placeholder="口味、营业时间或推荐理由"></textarea></label>
+      <p class="form-hint">补录信息仅保存在当前浏览器，不会上传到服务器；营业状态请以现场为准。</p>
+      <button class="btn primary" type="submit">保存并查看门店 →</button>
+    </form>
+    <datalist id="addShopStations"></datalist>
+  </section>
+</main>
+
+<!-- ======= 详情页 ======= -->
+<main class="route" data-route-view="shop" hidden>
+  <section class="section">
+    <div class="page-head">
+      <a class="back-link" id="shopBackLink" href="#home">← 返回候选</a>
+      <h2 class="page-title" id="shopTitle">门店详情</h2>
+    </div>
+    <article class="shop-detail" id="shopDetail"></article>
+  </section>
+</main>
+
+<!-- ======= 多人规划 ======= -->
+<main class="route" data-route-view="plan" hidden>
+  <section class="section plan-section">
+    <div class="page-head">
+      <a class="back-link" href="#home">← 返回首页</a>
+      <h2 class="page-title">🗺️ 多人约饭规划 <span class="sync-status" id="syncStatus" hidden>● 实时同步中</span></h2>
+      <p class="page-desc">填名单，算到齐时间和地铁路线；发起投票，一起锁定今晚这家店。</p>
+    </div>
+
+    <div class="invite-notice" id="inviteNotice" hidden></div>
+
+    <div class="loc-banner" id="locBanner" hidden></div>
+
+    <div class="locate-card">
+      <div class="locate-mark" aria-hidden="true">📍</div>
+      <div class="locate-copy">
+        <p class="locate-title">从我的真实位置出发</p>
+        <p class="locate-status" id="locateStatus">定位后自动匹配最近的南昌地铁站。</p>
+        <button class="locate-pick-link" id="locatePickLink" type="button">不在南昌？选一个南昌位置浏览 →</button>
+      </div>
+      <button class="btn ghost small" id="locateBtn" type="button">定位我的位置</button>
+    </div>
+
+    <div class="crew-grid">
+      <div id="diners" class="diners"></div>
+      <form id="addForm" class="add-card" novalidate>
+        <p class="add-title">再加一位 <span>+</span></p>
+        <div class="field-row">
+          <label>昵称<input name="name" maxlength="12" placeholder="例如：小林" autocomplete="off" required></label>
+          <label>出发站
+            <input name="start" id="startInput" list="stationOptions" placeholder="输入站名" autocomplete="off" required>
+          </label>
+        </div>
+        <div class="field-row">
+          <label>最早出发<input name="earliest" type="time" value="18:10" required></label>
+          <label>人均预算 ¥<input name="budget" type="number" min="1" max="9999" value="70" inputmode="numeric" required></label>
+        </div>
+        <label>忌口 / 备注<input name="diet" maxlength="30" placeholder="不吃香菜…"></label>
+        <button class="btn primary small" type="submit">加入名单 <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+
+    <div class="plan-foot">
+      <button class="btn primary plan-cta" id="planBtn"><span aria-hidden="true">🍜</span> 规划路线，开饭 <span aria-hidden="true">→</span></button>
+      <button class="btn ghost invite-btn" id="inviteBtn" type="button"><span aria-hidden="true">🔗</span> 复制邀请链接</button>
+    </div>
+    <p class="invite-tip" id="inviteTip">复制链接后，名单、候选、投票和锁定结果会实时同步；链接中也带初始快照，断网时仍可打开。</p>
+
+    <section class="vote-panel" id="votePanel" hidden aria-label="共同投票"></section>
+
+    <div class="plan-results-head" id="planResultsHead" hidden>
+      <div>
+        <h3>🍜 为你推荐</h3>
+        <p>按全部到齐时间排序，点「看详情」查看门店卡。</p>
+      </div>
+      <button class="btn ghost small" id="startVoteTop" type="button">用 Top 6 发起投票</button>
+    </div>
+    <div class="results" id="resultGrid"></div>
+
+    <details class="metro-map-details">
+      <summary>查看南昌地铁线路图</summary>
+      <figure class="metro-map-compact">
+        <img src="assets/nanchang-metro-map.jpg" alt="南昌地铁运营线路图" loading="lazy">
+        <figcaption>南昌地铁运营线路示意图 · 4 条线 · 113 站 · <a href="https://www.ncmtr.com/dtxl/2.html" target="_blank" rel="noopener noreferrer">来源</a></figcaption>
+      </figure>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-line"><b>数据说明</b> · <span id="footerShopCount">10001</span> 家门店来自携程、高德、大众点评、美团、抖音、POILIST、OpenStreetMap 等公开页面整理 · <span id="dataUpdated">更新于 2026-12-04</span> · <span id="nextRefresh">下次计划 2026-12-11</span> · <a href="https://www.ncmtr.com/dtxl/2.html" target="_blank" rel="noopener noreferrer">南昌地铁线图</a></p>
+  <p class="footer-dim">今晚吃什么 · 南昌篇</p>
+</footer>
+
+<div class="loc-modal" id="locModal" hidden>
+  <div class="loc-modal-panel">
+    <div class="loc-modal-head">
+      <h3>选择南昌浏览位置</h3>
+      <button type="button" class="loc-modal-close" id="locModalClose" aria-label="关闭">×</button>
+    </div>
+    <input type="search" class="loc-modal-search" id="locSearchInput" placeholder="搜地铁站或线路，如：八一馆、2号线">
+    <div class="loc-station-list" id="locStationList"></div>
+    <p class="loc-modal-tip">选一个地铁站，即可按离它的距离浏览门店，并用它作为规划的出发位置（步行到站默认 5 分钟）。</p>
+  </div>
+</div>
+
+<div class="loc-modal" id="correctionModal" hidden>
+  <div class="loc-modal-panel correction-panel" role="dialog" aria-modal="true" aria-labelledby="correctionTitle">
+    <div class="loc-modal-head">
+      <h3 id="correctionTitle">门店信息纠错</h3>
+      <button type="button" class="loc-modal-close" id="correctionClose" aria-label="关闭纠错">×</button>
+    </div>
+    <p class="correction-privacy">仅保存当前浏览器，不上传、不修改公共数据、不同步。</p>
+    <form id="correctionForm" class="correction-form">
+      <label>纠错类型
+        <select name="type"><option value="停业">停业</option><option value="地址">地址</option><option value="电话">电话</option><option value="营业时间">营业时间</option><option value="人均">人均</option><option value="其他">其他说明</option></select>
+      </label>
+      <label>正确信息或说明
+        <textarea name="detail" rows="4" maxlength="500" required placeholder="请写下你实际看到的信息，最多 500 字"></textarea>
+      </label>
+      <button class="btn primary" type="submit">保存到本机</button>
+    </form>
+    <div class="correction-list" id="correctionList"></div>
+  </div>
+</div>
+
+<div class="loc-modal guide-modal" id="guideModal" hidden>
+  <div class="loc-modal-panel guide-panel" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="loc-modal-head">
+      <h3 id="guideTitle">30 秒上手「今晚吃什么」</h3>
+      <button type="button" class="loc-modal-close" id="guideClose" aria-label="关闭引导">×</button>
+    </div>
+
+    <div class="guide-steps">
+      <section class="guide-step" data-step="0">
+        <div class="guide-art" aria-hidden="true">🍜</div>
+        <h4>不知道吃什么？点「今天吃啥」</h4>
+        <p>根据南昌实时天气、当前时段和你的口味偏好，一次推荐 6 家真实门店，每家都附推荐理由。</p>
+      </section>
+      <section class="guide-step" data-step="1" hidden>
+        <div class="guide-art" aria-hidden="true">🎲</div>
+        <h4>不想纠结？点「随机一家」</h4>
+        <p>不看理由，直接安排一家。也可以先在「更多选项」里设好口味、预算和步行距离，再随机。</p>
+      </section>
+      <section class="guide-step" data-step="2" hidden>
+        <div class="guide-art" aria-hidden="true">🧭</div>
+        <h4>多人约饭？用「多人精准规划」</h4>
+        <p>填每位朋友的出发站、最早时间和人均预算，自动算出路线和<strong>几点到齐</strong>。邀请朋友后可把 Top 6 或收藏候选带入投票，一人一票，锁定后只规划最终门店。</p>
+      </section>
+      <section class="guide-step" data-step="3" hidden>
+        <div class="guide-art" aria-hidden="true">🔍</div>
+        <h4>更多玩法</h4>
+        <p>搜索留空即可浏览 10001 家门店，再按区县、菜系、评分、预算等筛选，每次加载 40 家。收藏页可勾选候选并分享清单；首页保留最近浏览。详情可分享或纠错，纠错仅保存在本机，不会上传。</p>
+      </section>
+    </div>
+
+    <div class="guide-progress" aria-hidden="true">
+      <span class="guide-dot is-active" data-dot="0"></span>
+      <span class="guide-dot" data-dot="1"></span>
+      <span class="guide-dot" data-dot="2"></span>
+      <span class="guide-dot" data-dot="3"></span>
+    </div>
+
+    <div class="guide-actions">
+      <span class="guide-counter" id="guideCounter">1 / 4</span>
+      <button class="btn ghost small" id="guidePrev" type="button">上一步</button>
+      <button class="btn primary small" id="guideNext" type="button">下一步</button>
+      <button class="btn primary small" id="guideDone" type="button" hidden>开始用 🍜</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="stationOptions"></datalist>
+<script src="data-meta.js?v=20261204-10001b"></script>
+<script src="data.js?v=20261204-10001b"></script>
+<script src="data-restaurants.js?v=20261204-10001b"></script>
+<script src="data-restaurants-more.js?v=20261204-10001b"></script>
+<script src="data-restaurants-poi.js?v=20261204-10001b"></script>
+<script src="data-restaurants-1000.js?v=20261204-10001b"></script>
+<script src="data-restaurants-2000.js?v=20261204-10001b"></script>
+<script src="data-restaurants-3000.js?v=20261204-10001b"></script>
+<script src="data-restaurants-4000.js?v=20261204-10001b"></script>
+<script src="data-restaurants-5000.js?v=20261204-10001b"></script>
+<script src="data-restaurants-10001.js?v=20261204-10001b"></script>
+<script src="app.js?v=20261204-10001b"></script>
+</body>
+</html>

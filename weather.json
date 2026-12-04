@@ -1,0 +1,11 @@
+{
+  "temp": 17,
+  "feels": 18,
+  "code": 0,
+  "text": "晴",
+  "rain": false,
+  "precipitation": 0,
+  "observedAt": "2026-12-03T19:45",
+  "updated": 1796298430181,
+  "provider": "Open-Meteo"
+}
